@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function scopeOk(value) {
+      return value is string && value.size() == 64 && value.matches('^[0-9a-f]+$');
+    }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /pushTokens/{deviceId} {
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['token', 'deviceId', 'scopeId', 'updatedAt'])
+        && request.resource.data.deviceId == deviceId
+        && request.resource.data.deviceId is string
+        && request.resource.data.deviceId.size() > 0
+        && request.resource.data.deviceId.size() < 80
+        && request.resource.data.token is string
+        && request.resource.data.token.size() > 20
+        && request.resource.data.token.size() < 4096
+        && scopeOk(request.resource.data.scopeId)
+        && request.resource.data.updatedAt is number;
+      allow read, delete: if false;
+    }
+
+    match /workspaces/{workspaceId} {
+      allow read, write: if false;
+      match /{document=**} {
+        allow read, write: if false;
+      }
+    }
+
+    match /pins/{pin} {
+      allow read, write: if false;
+    }
+
+    match /accessKeys/{keyId} {
+      allow read, write: if false;
+    }
+
+    match /pinAttempts/{attemptId} {
+      allow read, write: if false;
+    }
+
+    match /joinRequests/{requestId} {
+      allow read, write: if false;
+    }
+
+    match /pushEvents/{eventId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['title', 'body', 'senderId', 'scopeId', 'createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() < 80
+        && request.resource.data.body is string
+        && request.resource.data.body.size() < 240
+        && request.resource.data.senderId is string
+        && request.resource.data.senderId.size() > 0
+        && request.resource.data.senderId.size() < 80
+        && scopeOk(request.resource.data.scopeId)
+        && request.resource.data.createdAt is number;
+      allow read, update, delete: if false;
+    }
+  }
+}

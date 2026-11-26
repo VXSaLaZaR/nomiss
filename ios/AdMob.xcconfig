@@ -1,0 +1,4 @@
+// iOS AdMob application id from the AdMob console.
+// Replace the value below with ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+// The same id also belongs in .env as VITE_ADMOB_IOS_APP_ID.
+ADMOB_APPLICATION_ID = YOUR_IOS_ADMOB_APP_ID
