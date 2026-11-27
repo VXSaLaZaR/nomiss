@@ -15,8 +15,9 @@ workflows:
         script: npm ci
       - name: Build the web app
         script: npm run build
-      - name: Add iOS platform and create Podfile
+      - name: Clean and Setup iOS platform and Pods
         script: |
+          rm -rf ios
           npx cap add ios
           npx cap sync ios
           cd ios/App
