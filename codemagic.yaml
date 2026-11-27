@@ -19,8 +19,22 @@ workflows:
         script: npm run build
       - name: Sync the iOS project
         script: npx cap sync ios
-      - name: Install CocoaPods dependencies
-        script: pod install --project-directory=ios/App
+      - name: Ensure Podfile and install CocoaPods dependencies
+        script: |
+          mkdir -p ios/App
+          if [ ! -f ios/App/Podfile ]; then
+            cat << 'EOF' > ios/App/Podfile
+          require_relative '../../node_modules/@capacitor/ios/scripts/pods'
+
+          platform :ios, '13.0'
+          use_frameworks!
+
+          target 'App' do
+            capacitor_pods
+          end
+          EOF
+          fi
+          pod install --project-directory=ios/App
       - name: Write the iOS AdMob app id
         script: |
           if [ -n "$VITE_ADMOB_IOS_APP_ID" ]; then
