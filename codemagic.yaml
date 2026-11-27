@@ -24,7 +24,7 @@ workflows:
           cd ios/App
           if [ ! -f Podfile ]; then
             cat << 'EOF' > Podfile
-          require_relative '../../node_modules/@capacitor/ios/scripts/pods'
+          require_relative '../../node_modules/@capacitor/ios/ios/scripts/pods'
 
           platform :ios, '13.0'
           use_frameworks!
