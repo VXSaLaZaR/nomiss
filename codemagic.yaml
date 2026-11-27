@@ -17,24 +17,10 @@ workflows:
         script: node scripts/ensure-ios-speech-package.mjs
       - name: Build the web app
         script: npm run build
-      - name: Sync the iOS project
-        script: npx cap sync ios
-      - name: Ensure Podfile and install CocoaPods dependencies
+      - name: Sync the iOS project and Pods
         script: |
-          cd ios/App
-          if [ ! -f Podfile ]; then
-            cat << 'EOF' > Podfile
-          require_relative '../../node_modules/@capacitor/ios/ios/scripts/pods'
-
-          platform :ios, '13.0'
-          use_frameworks!
-
-          target 'App' do
-            capacitor_pods
-          end
-          EOF
-          fi
-          pod install
+          npx cap sync ios
+          cd ios/App && pod install
       - name: Write the iOS AdMob app id
         script: |
           if [ -n "$VITE_ADMOB_IOS_APP_ID" ]; then
