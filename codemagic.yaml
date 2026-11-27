@@ -22,7 +22,7 @@ workflows:
       - name: Write the iOS AdMob app id
         script: |
           if [ -n "$VITE_ADMOB_IOS_APP_ID" ]; then
-            printf 'ADMOB_APPLICATION_ID = %s\n' "$VITE_ADMOB_IOS_APP_ID" > ios/AdMob.xcconfig
+            printf 'ADMBOM_APPLICATION_ID = %s\n' "$VITE_ADMOB_IOS_APP_ID" > ios/AdMob.xcconfig
           fi
       - name: Build without code signing
         script: |
