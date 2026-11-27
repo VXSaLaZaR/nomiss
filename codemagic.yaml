@@ -8,7 +8,7 @@ workflows:
       xcode: latest
       vars:
         BUNDLE_ID: com.Nomiss.app
-        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_PROJECT: ios/App/App.xcworkspace
         XCODE_SCHEME: App
     scripts:
       - name: Install dependencies
@@ -27,7 +27,7 @@ workflows:
       - name: Build without code signing
         script: |
           xcodebuild build \
-            -project "$CM_BUILD_DIR/ios/App/App.xcodeproj" \
+            -workspace "$CM_BUILD_DIR/ios/App/App.xcworkspace" \
             -scheme App \
             -configuration Release \
             -destination 'generic/platform=iOS' \
