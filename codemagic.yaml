@@ -15,13 +15,20 @@ workflows:
         script: npm ci
       - name: Build the web app
         script: npm run build
-      - name: Setup iOS Platform and Install Pods
+      - name: Setup iOS Platform and Create Podfile
         script: |
           rm -rf ios
           npx cap add ios
+          cd ios/App
+          echo "platform :ios, '13.0'" > Podfile
+          echo "use_frameworks!" >> Podfile
+          echo "target 'App' do" >> Podfile
+          echo "  capacitor_pods" >> Podfile
+          echo "end" >> Podfile
+          cd ../..
           npx cap sync ios
           cd ios/App
-          pod install --repo-update
+          pod install
       - name: Prepare the speech recognition iOS package
         script: node scripts/ensure-ios-speech-package.mjs
       - name: Write the iOS AdMob app id
