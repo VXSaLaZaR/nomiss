@@ -19,6 +19,10 @@ workflows:
         script: npm run build
       - name: Sync the iOS project
         script: npx cap sync ios
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios/App
+          pod install
       - name: Write the iOS AdMob app id
         script: |
           if [ -n "$VITE_ADMOB_IOS_APP_ID" ]; then
