@@ -15,10 +15,8 @@ workflows:
         script: npm ci
       - name: Build the web app
         script: npm run build
-      - name: Regenerate fresh iOS platform and Pods
+      - name: Sync iOS and install Pods
         script: |
-          rm -rf ios
-          npx cap add ios
           npx cap sync ios
           cd ios/App
           pod install
