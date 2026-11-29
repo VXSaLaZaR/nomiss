@@ -15,7 +15,7 @@ workflows:
         script: npm ci
       - name: Build the web app
         script: npm run build
-      - name: Setup iOS Platform and Create Podfile
+      - name: Setup iOS and Pods Cleanly
         script: |
           rm -rf ios
           npx cap add ios
@@ -25,9 +25,6 @@ workflows:
           echo "target 'App' do" >> Podfile
           echo "  capacitor_pods" >> Podfile
           echo "end" >> Podfile
-          cd ../..
-          npx cap sync ios
-          cd ios/App
           pod install
       - name: Prepare the speech recognition iOS package
         script: node scripts/ensure-ios-speech-package.mjs
