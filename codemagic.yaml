@@ -8,30 +8,15 @@ workflows:
       xcode: latest
       vars:
         BUNDLE_ID: com.Nomiss.app
-        XCODE_PROJECT: ios/App/App.xcworkspace
+        XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App
     scripts:
       - name: Install dependencies
         script: npm ci
       - name: Build the web app
         script: npm run build
-      - name: Setup iOS and Pods Cleanly
-        script: |
-          rm -rf ios
-          npx cap add ios
-          npx cap sync ios
-          cd ios/App
-          cat << 'EOF' > Podfile
-          require_relative '../../node_modules/@capacitor/ios/ios/scripts/pods'
-
-          platform :ios, '13.0'
-          use_frameworks!
-
-          target 'App' do
-            capacitor_pods
-          end
-          EOF
-          pod install
+      - name: Sync the iOS project
+        script: npx cap sync ios
       - name: Write the iOS AdMob app id
         script: |
           if [ -n "$VITE_ADMOB_IOS_APP_ID" ]; then
@@ -40,7 +25,7 @@ workflows:
       - name: Build without code signing
         script: |
           xcodebuild build \
-            -workspace "$CM_BUILD_DIR/ios/App/App.xcworkspace" \
+            -project "$CM_BUILD_DIR/ios/App/App.xcodeproj" \
             -scheme App \
             -configuration Release \
             -destination 'generic/platform=iOS' \
