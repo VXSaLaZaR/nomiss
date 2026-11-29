@@ -32,12 +32,10 @@ workflows:
           end
           EOF
           pod install
-      - name: Prepare the speech recognition iOS package
-        script: node scripts/ensure-ios-speech-package.mjs
       - name: Write the iOS AdMob app id
         script: |
           if [ -n "$VITE_ADMOB_IOS_APP_ID" ]; then
-            printf 'ADMBOM_APPLICATION_ID = %s\n' "$VITE_ADMOB_IOS_APP_ID" > ios/AdMob.xcconfig
+            printf 'ADMOB_APPLICATION_ID = %s\n' "$VITE_ADMOB_IOS_APP_ID" > ios/AdMob.xcconfig
           fi
       - name: Build without code signing
         script: |
